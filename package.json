@@ -27,8 +27,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean && node scripts/copy-generated.js",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "build": "node init && tsup src/index.ts --format cjs,esm --dts --clean && node scripts/copy-generated.js",
+    "dev": "node init && tsup src/index.ts --format cjs,esm --dts --watch",
     "lint": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1",
     "openapi:fetch": "node scripts/fetch-openapi.js",
@@ -74,6 +74,8 @@
   },
   "dependencies": {
     "axios": "1.8.3",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
     "zod": "3.24.2"
   }
 }
